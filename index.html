@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anodimt — Projets & Créations</title>
+  <style>
+    :root {
+      --bg-color: #0f1115;
+      --card-bg: #181b21;
+      --card-hover: #22262f;
+      --text-main: #f0f2f5;
+      --text-muted: #9aa0a6;
+      --accent: #d4af37; /* Doré subtil */
+      --border: #2a2f3a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 3rem 1.5rem;
+    }
+
+    header {
+      text-align: center;
+      max-width: 650px;
+      margin-bottom: 3rem;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.5rem;
+      color: var(--text-main);
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.5rem;
+      width: 100%;
+      max-width: 960px;
+    }
+
+    .card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.75rem;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      background-color: var(--card-hover);
+      border-color: var(--accent);
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+      font-weight: 600;
+    }
+
+    .card h2 {
+      font-size: 1.3rem;
+      margin-bottom: 0.6rem;
+      color: var(--text-main);
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .link-indicator {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .card:hover .link-indicator {
+      color: var(--accent);
+    }
+
+    footer {
+      margin-top: auto;
+      padding-top: 4rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>ANODIMT</h1>
+    <p class="subtitle">Espace centralisant mes applications web, projets pédagogiques et créations numériques.</p>
+  </header>
+
+  <main class="grid">
+
+    <!-- Projet 1 : Oracle Yi King -->
+    <a href="https://albator-78.github.io/oracle-complet-yiking/" class="card" target="_blank" rel="noopener noreferrer">
+      <div>
+        <span class="tag">Application Web · Symbolisme</span>
+        <h2>Oracle Yi King Complet</h2>
+        <p>Application interactive dédiée au Livre des Transformations : tirages, consultation des 64 hexagrammes et interprétations.</p>
+      </div>
+      <span class="link-indicator">Ouvrir l'application →</span>
+    </a>
+
+    <!-- Projet 2 : Arcane Wirth -->
+    <a href="https://albator-78.github.io/arcane-wirth/" class="card" target="_blank" rel="noopener noreferrer">
+      <div>
+        <span class="tag">Application Web · Tarot</span>
+        <h2>Arcane Wirth</h2>
+        <p>Outil de tirage et d'exploration symbolique inspiré de la tradition du Tarot d'Oswald Wirth.</p>
+      </div>
+      <span class="link-indicator">Explorer l'outil →</span>
+    </a>
+
+    <!-- Projet 3 : Entre Loire et Tage -->
+    <a href="https://albator-78.github.io/entre-loire-et-tage/" class="card" target="_blank" rel="noopener noreferrer">
+      <div>
+        <span class="tag">Pédagogie · Musique</span>
+        <h2>Entre Loire et Tage</h2>
+        <p>École de musique indépendante : cours de guitare (classique, bossa, blues-rock) et solfège, en ligne ou à domicile.</p>
+      </div>
+      <span class="link-indicator">Visiter le site →</span>
+    </a>
+
+    <!-- EMPLACEMENT PRÉPARÉ POUR VOTRE CV (Retirez les balises de commentaire autour du bloc ci-dessous pour l'activer) -->
+    <!--
+    <a href="https://albator-78.github.io/VOTRE-DEPOT-CV/" class="card" target="_blank" rel="noopener noreferrer">
+      <div>
+        <span class="tag">Parcours · Compétences</span>
+        <h2>Curriculum Vitae</h2>
+        <p>Mon parcours professionnel, mes compétences techniques, audiovisuelles et musicales.</p>
+      </div>
+      <span class="link-indicator">Consulter le CV →</span>
+    </a>
+    -->
+
+  </main>
+
+  <footer>
+    <p>© 2026 — anodimt.fr · Hébergé sur GitHub Pages</p>
+  </footer>
+
+</body>
+</html>
