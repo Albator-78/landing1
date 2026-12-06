@@ -3,182 +3,361 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Anodimt — Projets & Créations</title>
+  <title>Anodimt — Portfolio & Applications Web</title>
   <style>
     :root {
-      --bg-color: #0f1115;
-      --card-bg: #181b21;
-      --card-hover: #22262f;
-      --text-main: #f0f2f5;
-      --text-muted: #9aa0a6;
-      --accent: #d4af37; /* Doré subtil */
-      --border: #2a2f3a;
+      --bg: #0b0e14;
+      --surface: rgba(20, 26, 38, 0.72);
+      --border: rgba(255, 255, 255, 0.1);
+      --accent: #e0a96d;
+      --accent-2: #5ccfe6;
+      --text: #e6edf3;
+      --muted: #8b949e;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg-color);
-      color: var(--text-main);
-      line-height: 1.6;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 3rem 1.5rem;
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    /* Arrière-plan dynamique Canvas */
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 5rem;
     }
 
     header {
       text-align: center;
-      max-width: 650px;
-      margin-bottom: 3rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(224, 169, 109, 0.12);
+      border: 1px solid rgba(224, 169, 109, 0.3);
+      margin-bottom: 1rem;
     }
 
     h1 {
-      font-size: 2.2rem;
+      font-size: clamp(2rem, 5vw, 3.2rem);
       font-weight: 700;
-      letter-spacing: 0.05em;
-      margin-bottom: 0.5rem;
-      color: var(--text-main);
+      letter-spacing: -0.02em;
+      background: linear-gradient(120deg, #ffffff 20%, var(--accent) 60%, var(--accent-2) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.75rem;
     }
 
-    .subtitle {
-      color: var(--text-muted);
+    header p {
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto;
       font-size: 1.05rem;
     }
 
+    /* Grille de projets */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 1.5rem;
-      width: 100%;
-      max-width: 960px;
+      gap: 1.75rem;
+      perspective: 1000px;
     }
 
     .card {
-      background-color: var(--card-bg);
+      position: relative;
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.75rem;
+      border-radius: 16px;
+      overflow: hidden;
       text-decoration: none;
       color: inherit;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+      transition: transform 0.25s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+      transform-style: preserve-3d;
     }
 
     .card:hover {
-      transform: translateY(-4px);
-      background-color: var(--card-hover);
-      border-color: var(--accent);
+      border-color: rgba(224, 169, 109, 0.5);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45), 0 0 25px rgba(224, 169, 109, 0.12);
     }
 
-    .tag {
-      display: inline-block;
+    /* Zone visuelle dynamique de chaque carte */
+    .card-visual {
+      position: relative;
+      height: 170px;
+      background: radial-gradient(circle at 50% 50%, rgba(92, 207, 230, 0.14), rgba(11, 14, 20, 0.9));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-visual svg {
+      width: 96px;
+      height: 96px;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .card:hover .card-visual svg {
+      transform: scale(1.14) rotate(12deg);
+    }
+
+    .spin-slow {
+      animation: spin 28s linear infinite;
+      transform-origin: center;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Reflet dynamique au curseur */
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        400px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(255, 255, 255, 0.08),
+        transparent 40%
+      );
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+    }
+
+    .card:hover::before { opacity: 1; }
+
+    .card-body {
+      padding: 1.4rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-tag {
       font-size: 0.75rem;
+      color: var(--accent-2);
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--accent);
-      margin-bottom: 0.75rem;
-      font-weight: 600;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.4rem;
     }
 
     .card h2 {
-      font-size: 1.3rem;
-      margin-bottom: 0.6rem;
-      color: var(--text-main);
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
     }
 
     .card p {
-      font-size: 0.95rem;
-      color: var(--text-muted);
-      margin-bottom: 1.5rem;
+      font-size: 0.92rem;
+      color: var(--muted);
+      flex: 1;
     }
 
-    .link-indicator {
-      font-size: 0.9rem;
-      font-weight: 500;
-      color: var(--text-main);
+    .card-footer {
+      margin-top: 1.2rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
       display: flex;
       align-items: center;
       gap: 0.4rem;
     }
 
-    .card:hover .link-indicator {
-      color: var(--accent);
-    }
-
     footer {
-      margin-top: auto;
-      padding-top: 4rem;
       text-align: center;
+      margin-top: 4rem;
+      color: var(--muted);
       font-size: 0.85rem;
-      color: var(--text-muted);
     }
   </style>
 </head>
 <body>
 
-  <header>
-    <h1>ANODIMT</h1>
-    <p class="subtitle">Espace centralisant mes applications web, projets pédagogiques et créations numériques.</p>
-  </header>
+  <canvas id="bg-canvas"></canvas>
 
-  <main class="grid">
+  <div class="container">
+    <header>
+      <span class="badge">anodimt.fr</span>
+      <h1>Applications, Oracles & Créations</h1>
+      <p>Espace interactif regroupant mes outils web autonomes, explorations symboliques, musique et prototypes.</p>
+    </header>
 
-    <!-- Projet 1 : Oracle Yi King -->
-    <a href="https://albator-78.github.io/oracle-complet-yiking/" class="card" target="_blank" rel="noopener noreferrer">
-      <div>
-        <span class="tag">Application Web · Symbolisme</span>
-        <h2>Oracle Yi King Complet</h2>
-        <p>Application interactive dédiée au Livre des Transformations : tirages, consultation des 64 hexagrammes et interprétations.</p>
-      </div>
-      <span class="link-indicator">Ouvrir l'application →</span>
-    </a>
+    <main class="grid">
+      <!-- Carte 1 : Oracle Yi Ching -->
+      <a href="/oracle/" class="card" data-tilt>
+        <div class="card-visual">
+          <svg viewBox="0 0 100 100" fill="none" stroke="#e0a96d" stroke-width="2">
+            <circle cx="50" cy="50" r="42" stroke-dasharray="4 4" class="spin-slow"/>
+            <circle cx="50" cy="50" r="26" stroke="#5ccfe6"/>
+            <line x1="38" y1="42" x2="62" y2="42" stroke-width="3"/>
+            <line x1="38" y1="50" x2="47" y2="50" stroke-width="3"/>
+            <line x1="53" y1="50" x2="62" y2="50" stroke-width="3"/>
+            <line x1="38" y1="58" x2="62" y2="58" stroke-width="3"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">PWA & Divination</span>
+          <h2>Oracle Yi Ching Complet</h2>
+          <p>Tirage interactif des 64 hexagrammes, mutations et commentaires traditionnels.</p>
+          <span class="card-footer">Ouvrir l'application →</span>
+        </div>
+      </a>
 
-    <!-- Projet 2 : Arcane Wirth -->
-    <a href="https://albator-78.github.io/arcane-wirth/" class="card" target="_blank" rel="noopener noreferrer">
-      <div>
-        <span class="tag">Application Web · Tarot</span>
-        <h2>Arcane Wirth</h2>
-        <p>Outil de tirage et d'exploration symbolique inspiré de la tradition du Tarot d'Oswald Wirth.</p>
-      </div>
-      <span class="link-indicator">Explorer l'outil →</span>
-    </a>
+      <!-- Carte 2 : Tarot Mix -->
+      <a href="/tarot-mix/" class="card" data-tilt>
+        <div class="card-visual">
+          <svg viewBox="0 0 100 100" fill="none" stroke="#5ccfe6" stroke-width="2">
+            <rect x="28" y="16" width="44" height="68" rx="6" stroke="#e0a96d"/>
+            <polygon points="50,28 64,50 50,72 36,50" class="spin-slow"/>
+            <circle cx="50" cy="50" r="6" fill="#e0a96d"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">Archétypes & Tirages</span>
+          <h2>Tarot Mix</h2>
+          <p>Exploration combinée du Tarot de Marseille et du Waite-Smith avec tirages dynamiques.</p>
+          <span class="card-footer">Lancer le tirage →</span>
+        </div>
+      </a>
 
-    <!-- Projet 3 : Entre Loire et Tage -->
-    <a href="https://albator-78.github.io/entre-loire-et-tage/" class="card" target="_blank" rel="noopener noreferrer">
-      <div>
-        <span class="tag">Pédagogie · Musique</span>
-        <h2>Entre Loire et Tage</h2>
-        <p>École de musique indépendante : cours de guitare (classique, bossa, blues-rock) et solfège, en ligne ou à domicile.</p>
-      </div>
-      <span class="link-indicator">Visiter le site →</span>
-    </a>
+      <!-- Carte 3 : Espace Libre / Projet suivant -->
+      <a href="https://github.com/Albator-78" target="_blank" rel="noopener" class="card" data-tilt>
+        <div class="card-visual">
+          <svg viewBox="0 0 100 100" fill="none" stroke="#e0a96d" stroke-width="2">
+            <polygon points="50,15 82,34 82,66 50,85 18,66 18,34" class="spin-slow"/>
+            <circle cx="50" cy="50" r="14" stroke="#5ccfe6"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">Code & Prototypes</span>
+          <h2>Dépôts GitHub</h2>
+          <p>Accéder à l'ensemble des projets open-source, expériences 3D, musique et littérature.</p>
+          <span class="card-footer">Voir sur GitHub →</span>
+        </div>
+      </a>
+    </main>
 
-    <!-- EMPLACEMENT PRÉPARÉ POUR VOTRE CV (Retirez les balises de commentaire autour du bloc ci-dessous pour l'activer) -->
-    <!--
-    <a href="https://albator-78.github.io/VOTRE-DEPOT-CV/" class="card" target="_blank" rel="noopener noreferrer">
-      <div>
-        <span class="tag">Parcours · Compétences</span>
-        <h2>Curriculum Vitae</h2>
-        <p>Mon parcours professionnel, mes compétences techniques, audiovisuelles et musicales.</p>
-      </div>
-      <span class="link-indicator">Consulter le CV →</span>
-    </a>
-    -->
+    <footer>
+      <p>© 2026 Anodimt — Hébergé sur GitHub Pages</p>
+    </footer>
+  </div>
 
-  </main>
+  <script>
+    // 1. Animation réseau de constellations sur Canvas
+    const canvas = document.getElementById('bg-canvas');
+    const ctx = canvas.getContext('2d');
+    let width, height, particles;
+    const mouse = { x: null, y: null, radius: 140 };
 
-  <footer>
-    <p>© 2026 — anodimt.fr · Hébergé sur GitHub Pages</p>
-  </footer>
+    window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+    window.addEventListener('touchmove', e => {
+      if (e.touches[0]) { mouse.x = e.touches[0].clientX; mouse.y = e.touches[0].clientY; }
+    }, { passive: true });
+    window.addEventListener('mouseout', () => { mouse.x = null; mouse.y = null; });
 
+    function initCanvas() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+      const count = Math.min(75, Math.floor((width * height) / 14000));
+      particles = Array.from({ length: count }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.45,
+        vy: (Math.random() - 0.5) * 0.45,
+        r: Math.random() * 1.8 + 0.8
+      }));
+    }
+
+    function animateCanvas() {
+      ctx.clearRect(0, 0, width, height);
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.x < 0 || p.x > width) p.vx *= -1;
+        if (p.y < 0 || p.y > height) p.vy *= -1;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(224, 169, 109, 0.55)';
+        ctx.fill();
+
+        for (let j = i + 1; j < particles.length; j++) {
+          const p2 = particles[j];
+          const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+          if (dist < 120) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(p2.x, p2.y);
+            ctx.strokeStyle = `rgba(92, 207, 230, ${(1 - dist / 120) * 0.22})`;
+            ctx.stroke();
+          }
+        }
+
+        if (mouse.x !== null) {
+          const mDist = Math.hypot(p.x - mouse.x, p.y - mouse.y);
+          if (mDist < mouse.radius) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(mouse.x, mouse.y);
+            ctx.strokeStyle = `rgba(224, 169, 109, ${(1 - mDist / mouse.radius) * 0.45})`;
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(animateCanvas);
+    }
+
+    window.addEventListener('resize', initCanvas);
+    initCanvas();
+    animateCanvas();
+
+    // 2. Effet reflet lumineux + inclinaison 3D légère sur les cartes
+    document.querySelectorAll('[data-tilt]').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        card.style.setProperty('--mouse-x', `${x}px`);
+        card.style.setProperty('--mouse-y', `${y}px`);
+        const rotateX = ((y / rect.height) - 0.5) * -8;
+        const rotateY = ((x / rect.width) - 0.5) * 8;
+        card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'rotateX(0) rotateY(0) translateY(0)';
+      });
+    });
+  </script>
 </body>
 </html>
